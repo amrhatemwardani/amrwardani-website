@@ -43,8 +43,8 @@ jobs:
       - name: Connect to AWS
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          aws-region: ${{ secrets.AWS_REGION }}
+          role-to-assume: arn:aws:iam::838029585319:role/AmrPortfolioGitHubActionsRole
+          aws-region: us-east-1
 
       - name: Upload website to S3
         run: |

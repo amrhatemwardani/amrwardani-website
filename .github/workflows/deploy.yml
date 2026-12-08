@@ -1,3 +1,4 @@
+
 name: Deploy Portfolio to AWS S3
 
 on:
@@ -18,6 +19,26 @@ jobs:
     steps:
       - name: Get website files
         uses: actions/checkout@v4
+
+      - name: Inspect GitHub OIDC claims
+        run: |
+          TOKEN_JSON=$(curl -sS \
+            -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=sts.amazonaws.com")
+
+          ID_TOKEN=$(echo "$TOKEN_JSON" | jq -r '.value')
+
+          ID_TOKEN="$ID_TOKEN" python3 - <<'PY'
+          import os, json, base64
+
+          token = os.environ["ID_TOKEN"]
+          payload = token.split(".")[1]
+          payload += "=" * (-len(payload) % 4)
+          claims = json.loads(base64.urlsafe_b64decode(payload))
+
+          for key in ["iss", "aud", "sub", "repository", "repository_owner", "ref"]:
+              print(f"{key}: {claims.get(key)}")
+          PY
 
       - name: Connect to AWS
         uses: aws-actions/configure-aws-credentials@v4

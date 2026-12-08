@@ -7,6 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initPostToggles();
   initCopyEmail();
   initContactForm();
+  initImageLightbox();
+  initHomeTyping();
   initBackToTop();
 });
 
@@ -64,6 +66,7 @@ function initSearchAndFilters() {
   const searchInput = document.getElementById('search-input');
   const filterBtns = document.querySelectorAll('.filter-btn');
   const items = document.querySelectorAll('[data-category]');
+  const countEl = document.getElementById('project-count');
 
   if (!items.length) return;
 
@@ -71,13 +74,22 @@ function initSearchAndFilters() {
 
   function updateList() {
     const query = (searchInput?.value || '').trim().toLowerCase();
+    let visibleCount = 0;
+
     items.forEach((item) => {
-      const cat = item.getAttribute('data-category');
+      const categories = (item.getAttribute('data-category') || '').split(/\s+/);
       const text = item.textContent.toLowerCase();
-      const matchesCat = activeCategory === 'all' || cat === activeCategory;
+      const matchesCat = activeCategory === 'all' || categories.includes(activeCategory);
       const matchesQuery = !query || text.includes(query);
-      item.style.display = matchesCat && matchesQuery ? 'block' : 'none';
+      const isVisible = matchesCat && matchesQuery;
+
+      item.style.display = isVisible ? '' : 'none';
+      if (isVisible) visibleCount++;
     });
+
+    if (countEl) {
+      countEl.textContent = `${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'}`;
+    }
   }
 
   if (searchInput) {
@@ -155,7 +167,98 @@ function initContactForm() {
   });
 }
 
-// 7. Back to top link
+// 7. Image Lightbox (click any .project-image to view full size)
+function initImageLightbox() {
+  const images = document.querySelectorAll('.project-image');
+  if (!images.length) return;
+
+  const lightbox = document.createElement('div');
+  lightbox.className = 'lightbox';
+  lightbox.setAttribute('role', 'dialog');
+  lightbox.setAttribute('aria-modal', 'true');
+  lightbox.innerHTML = `
+    <button type="button" class="lightbox-close" aria-label="Close image">Close</button>
+    <div class="lightbox-content">
+      <img src="" alt="" />
+      <p class="lightbox-caption"></p>
+    </div>
+  `;
+  document.body.appendChild(lightbox);
+
+  const modalImg = lightbox.querySelector('img');
+  const modalCaption = lightbox.querySelector('.lightbox-caption');
+  const closeBtn = lightbox.querySelector('.lightbox-close');
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  images.forEach((img) => {
+    img.addEventListener('click', () => {
+      modalImg.src = img.src;
+      modalImg.alt = img.alt;
+      modalCaption.textContent = img.alt || '';
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  closeBtn.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+      closeLightbox();
+    }
+  });
+}
+
+// 8. Subtle typing animation on Home page
+function initHomeTyping() {
+  const el = document.getElementById('typing-text');
+  if (!el) return;
+
+  const phrases = [
+    'AWS Cloud Architect',
+    'Serverless & Cloud Builder',
+    'Communications & Information Engineering Student'
+  ];
+
+  let phraseIndex = 0;
+  let charIndex = phrases[0].length;
+  let isDeleting = true;
+
+  function tick() {
+    const current = phrases[phraseIndex];
+
+    if (isDeleting) {
+      charIndex--;
+      el.textContent = current.slice(0, charIndex);
+      if (charIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        setTimeout(tick, 350);
+        return;
+      }
+      setTimeout(tick, 35);
+    } else {
+      charIndex++;
+      el.textContent = current.slice(0, charIndex);
+      if (charIndex === current.length) {
+        isDeleting = true;
+        setTimeout(tick, 2000);
+        return;
+      }
+      setTimeout(tick, 60);
+    }
+  }
+
+  setTimeout(tick, 2000);
+}
+
+// 9. Back to top link
 function initBackToTop() {
   const btn = document.getElementById('back-to-top');
   if (!btn) return;

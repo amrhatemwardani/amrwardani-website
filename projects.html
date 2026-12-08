@@ -30,7 +30,40 @@
 
   <main>
     <h1>Projects</h1>
-    <div class="empty-note">Soon!!</div>
+    <p class="muted">Selected cloud and engineering work.</p>
+
+    <div class="projects-toolbar">
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="aws">AWS</button>
+        <button type="button" class="filter-btn" data-filter="serverless">Serverless</button>
+      </div>
+      <span id="project-count" class="project-count">1 project</span>
+    </div>
+
+    <ul class="project-list">
+      <li class="project-row" data-category="aws serverless">
+        <a href="cloudshareio.html" class="project-item-link">
+          <span class="project-num">01</span>
+          <span class="project-info">
+            <span class="project-title-row">
+              <span class="project-name">Cloudshareio</span>
+              <span class="project-badge">Live</span>
+            </span>
+            <span class="project-summary">Serverless AWS Cloud Workspace • Cognito, API Gateway, Lambda, S3</span>
+          </span>
+        </a>
+        <div class="project-item-right">
+          <div class="project-quick-links">
+            <a href="https://cloudshare-io.vercel.app/login.html" target="_blank" rel="noopener noreferrer">Live ↗</a>
+            <a href="https://github.com/amrhatemwardani/cloudshare-io" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://lnkd.in/p/e-SjkNnR" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+          <span class="project-date">Dec 2, 2026</span>
+          <a href="cloudshareio.html" class="project-arrow" aria-label="Open Cloudshareio">→</a>
+        </div>
+      </li>
+    </ul>
   </main>
 
   <footer>

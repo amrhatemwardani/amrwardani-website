@@ -369,7 +369,15 @@ async function initArticleStats() {
       try {
         const viewRes = await fetch(
           `${BLOG_API_BASE}/blogs/${encodeURIComponent(blogId)}/views`,
-          { method: 'POST' }
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              visitorId: getOrCreateVisitorId()
+            })
+          }
         );
         if (!viewRes.ok) {
           throw new Error('Failed to record view');

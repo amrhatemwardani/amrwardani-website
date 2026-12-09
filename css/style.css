@@ -585,6 +585,409 @@ li {
   margin-bottom: 0;
 }
 
+.contact-list {
+  margin-top: 1.75rem;
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.contact-row {
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.15rem 0.75rem;
+  border-radius: var(--radius);
+  transition: background-color 0.15s ease;
+}
+
+.contact-row:hover {
+  background-color: var(--surface);
+}
+
+.contact-row-left {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.contact-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.contact-row-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.contact-row-value {
+  color: var(--muted);
+  font-size: 0.9rem;
+  word-break: break-word;
+}
+
+.contact-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.contact-note {
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .contact-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem 0.5rem;
+  }
+
+  .contact-row-actions {
+    padding-left: 2.1rem;
+  }
+}
+
+/* ==========================================================================
+   Blog Experience: Dark Navy + Electric Blue Accents & Reading UX
+   ========================================================================== */
+body.blog-page {
+  --bg: #0a101f;
+  --surface: #11192c;
+  --surface-hover: #17223b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: rgba(56, 189, 248, 0.16);
+  --accent: #38bdf8;
+  --btn-primary-bg: #38bdf8;
+  --btn-primary-text: #0a101f;
+}
+
+[data-theme="light"] body.blog-page {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-hover: #f1f5f9;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --accent: #0284c7;
+  --btn-primary-bg: #0284c7;
+  --btn-primary-text: #ffffff;
+}
+
+body.blog-page .blog-tile:hover {
+  border-color: var(--accent);
+}
+
+body.blog-page .blog-tile-meta,
+body.blog-page .blog-tile-footer span:last-child,
+body.blog-page .article-accent {
+  color: var(--accent);
+}
+
+/* Reading Progress Bar */
+#reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background-color: var(--accent, #38bdf8);
+  z-index: 2000;
+  transition: width 0.08s linear;
+}
+
+/* Article Header Stats & Share/Feedback Bar */
+.article-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  margin-bottom: 1.5rem;
+}
+
+.article-stat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.8rem;
+}
+
+.article-feedback-bar {
+  margin-top: 2rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.feedback-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.feedback-btn.active {
+  border-color: var(--accent, var(--text));
+  color: var(--accent, var(--text));
+}
+
+/* Related Articles */
+.related-section {
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.related-section h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+/* Blog Clean Minimalist Grid */
+.blog-grid {
+  margin-top: 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.15rem;
+}
+
+.blog-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.blog-tile:hover {
+  border-color: var(--text);
+  transform: translateY(-2px);
+}
+
+.blog-tile-meta {
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.65rem;
+}
+
+.blog-tile-title {
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.blog-tile-excerpt {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-bottom: 1.25rem;
+}
+
+.blog-tile-footer {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Blog Espresso Animation Widget */
+.coffee-box {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.cup-stage {
+  position: relative;
+  width: 90px;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.steam-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.steam {
+  width: 3px;
+  height: 18px;
+  border-radius: 999px;
+  background-color: var(--muted);
+  opacity: 0;
+  animation: steamRise 2.2s ease-in-out infinite;
+}
+
+.steam:nth-child(2) {
+  animation-delay: 0.5s;
+  height: 22px;
+}
+
+.steam:nth-child(3) {
+  animation-delay: 1s;
+}
+
+@keyframes steamRise {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scaleY(0.8);
+  }
+  45% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scaleY(1.1);
+  }
+}
+
+.cup-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cup {
+  width: 56px;
+  height: 46px;
+  border: 2px solid var(--text);
+  border-radius: 4px 4px 20px 20px;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg);
+}
+
+.cup-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 68%;
+  background: linear-gradient(to top, #3e2723 0%, #3e2723 55%, #d7ccc8 55%, #d7ccc8 100%);
+  transition: height 0.7s ease;
+}
+
+.cup.pouring .cup-fill {
+  height: 0%;
+  animation: pourFill 1.4s ease forwards;
+}
+
+@keyframes pourFill {
+  0% {
+    height: 0%;
+  }
+  55% {
+    height: 42%;
+  }
+  100% {
+    height: 75%;
+  }
+}
+
+.cup-handle {
+  width: 14px;
+  height: 22px;
+  border: 2px solid var(--text);
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+  margin-left: -2px;
+}
+
+.cup-saucer {
+  width: 72px;
+  height: 5px;
+  background-color: var(--text);
+  border-radius: 999px;
+  margin-top: 4px;
+}
+
+.coffee-info {
+  flex: 1;
+  min-width: 220px;
+}
+
+.coffee-status {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0.5rem 0 0.9rem;
+  min-height: 1.5em;
+}
+
+.blog-post {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.blog-post h2 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.blog-post pre {
+  margin: 1rem 0 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  overflow-x: auto;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.blog-post code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
 /* Simple Image Lightbox */
 .lightbox {
   position: fixed;

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Espresso, Double-Shot Cortado &amp; Dates with Almonds - Amr Wardani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="blog-page">
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <header>
+    <a href="index.html" class="site-title">Amr Wardani</a>
+    <div class="header-right">
+      <nav id="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="skills.html">Skills</a>
+        <a href="cv.html">CV</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-controls">
+        <button id="theme-toggle" type="button" title="Toggle theme (T)">Light</button>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main data-article-id="cortado-fuel">
+    <a href="blog.html" class="back-link">← Back to Blog</a>
+
+    <h1 class="fade-up">Espresso, Double-Shot Cortado &amp; Dates with Almonds</h1>
+    <div class="article-stats fade-up delay-1">
+      <span class="article-accent">Personal • Coffee &amp; Life</span>
+      <span>Dec 2026</span>
+      <span>2 min read</span>
+      <span class="article-stat-badge">👁 <span id="article-views">— views</span></span>
+    </div>
+
+    <!-- Fun Espresso / Cortado Animation -->
+    <section class="coffee-box fade-up delay-2" aria-label="Interactive Cortado machine">
+      <div class="cup-stage">
+        <div class="steam-group" aria-hidden="true">
+          <span class="steam"></span>
+          <span class="steam"></span>
+          <span class="steam"></span>
+        </div>
+        <div class="cup-wrap">
+          <div id="espresso-cup" class="cup">
+            <div class="cup-fill"></div>
+          </div>
+          <div class="cup-handle"></div>
+        </div>
+        <div class="cup-saucer"></div>
+      </div>
+
+      <div class="coffee-info">
+        <h3>Amr's Cortado Station ☕</h3>
+        <p id="coffee-status" class="coffee-status">Double shot, zero sugar, ready to pour.</p>
+        <button id="brew-btn" type="button" class="btn btn-primary">Pull Double Shot</button>
+      </div>
+    </section>
+
+    <article class="blog-post fade-up delay-3" style="border-top: none; padding-top: 0;">
+      <p>
+        Hiii, this is Amr — welcome to my blog!
+      </p>
+      <p>
+        This is my personal blog about me, and I want to share something I love:
+        Espresso in general, and especially a <strong>Cortado — double-shot espresso</strong> with no sugar.
+        Yeah, it makes my day, man!
+      </p>
+      <p>
+        Before I touch AWS, write any code, or debug a single IAM policy, there is one non-negotiable ritual:
+        fresh espresso beans.
+      </p>
+      <p>
+        I also eat <strong>dates with almonds</strong> while drinking it 😂❤️
+      </p>
+      <p>
+        And when it comes to cold drinks, I love them too—especially an <strong>Iced Latte</strong>,
+        like the one I grabbed at <strong>Starbucks in Queen Alia International Airport, Jordan</strong>!
+      </p>
+
+      <div class="project-gallery" style="margin-top: 1.25rem;">
+        <figure>
+          <img
+            src="images/personalblog-coffee/homemade%20espresso.jpg"
+            alt="Homemade Espresso"
+            class="project-image"
+          />
+          <figcaption class="muted" style="font-size: 0.85rem; margin-top: 0.45rem;">Homemade Espresso</figcaption>
+        </figure>
+        <figure>
+          <img
+            src="images/personalblog-coffee/ice%20lattee%20%40%20Queen%20Alia%20International%20Airport%20AMM%20starbucks.jpg"
+            alt="Starbucks Iced Latte @ Queen Alia International Airport (AMM), Jordan"
+            class="project-image"
+          />
+          <figcaption class="muted" style="font-size: 0.85rem; margin-top: 0.45rem;">Iced Latte @ Queen Alia International Airport (AMM)</figcaption>
+        </figure>
+      </div>
+
+      <p style="margin-top: 1.5rem;">
+        So let's connect and have a hot double-shot drink (or an Iced Latte) together!
+      </p>
+      <div class="actions">
+        <a href="contact.html" class="btn btn-primary">DM Me / Contact Page →</a>
+      </div>
+    </article>
+
+    <!-- Reader Feedback & Share -->
+    <section class="article-feedback-bar" aria-label="Reader feedback and sharing">
+      <div class="feedback-group">
+        <button id="like-btn" type="button" class="feedback-btn">👍 Like (<span class="count">—</span>)</button>
+        <button id="dislike-btn" type="button" class="feedback-btn">👎 Dislike (<span class="count">—</span>)</button>
+      </div>
+      <button id="share-btn" type="button">🔗 Share Article URL</button>
+    </section>
+
+    <!-- Related Articles -->
+    <section class="related-section" aria-label="Related articles">
+      <h2>Related Articles</h2>
+      <div class="blog-grid" style="margin-top: 0;">
+        <a href="blog-s3-presigned-urls.html" class="blog-tile">
+          <div>
+            <div class="blog-tile-meta">Technical • AWS • Dec 2026</div>
+            <h3 class="blog-tile-title">Why Pre-Signed URLs Changed How I Handle File Uploads on AWS</h3>
+            <p class="blog-tile-excerpt">
+              How direct browser-to-S3 uploads bypass API Gateway &amp; Lambda limits—plus the CORS and IAM bugs I hit.
+            </p>
+          </div>
+          <div class="blog-tile-footer">
+            <span>4 min read</span>
+            <span>Read →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Amr Wardani</span>
+    <div class="footer-links">
+      <a href="https://github.com/amrhatemwardani" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/amr-hatem-3b55082a2" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+      </a>
+      <a href="mailto:amrhatemwardani@gmail.com" aria-label="Email" title="Email">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+      </a>
+      <a href="#" id="back-to-top">Top ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -6,9 +6,13 @@ document.addEventListener('DOMContentLoaded', () => {
   initSearchAndFilters();
   initPostToggles();
   initCopyEmail();
-  initContactForm();
   initImageLightbox();
   initHomeTyping();
+  initEspressoMachine();
+  initReadingProgress();
+  initArticleStats();
+  initArticleFeedback();
+  initShareArticle();
   initBackToTop();
 });
 
@@ -88,7 +92,8 @@ function initSearchAndFilters() {
     });
 
     if (countEl) {
-      countEl.textContent = `${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'}`;
+      const label = document.title.includes('Blog') ? ['post', 'posts'] : ['project', 'projects'];
+      countEl.textContent = `${visibleCount} ${visibleCount === 1 ? label[0] : label[1]}`;
     }
   }
 
@@ -121,49 +126,23 @@ function initPostToggles() {
   });
 }
 
-// 5. Copy email button
+// 5. Copy email buttons
 function initCopyEmail() {
-  const copyBtn = document.getElementById('copy-email-btn');
-  if (!copyBtn) return;
+  const copyBtns = document.querySelectorAll('[data-copy-email], #copy-email-btn');
+  if (!copyBtns.length) return;
 
-  copyBtn.addEventListener('click', () => {
-    const email = copyBtn.getAttribute('data-email');
-    if (!email || !navigator.clipboard) return;
-    navigator.clipboard.writeText(email).then(() => {
-      const prev = copyBtn.textContent;
-      copyBtn.textContent = 'Copied';
-      setTimeout(() => {
-        copyBtn.textContent = prev;
-      }, 1500);
+  copyBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const email = btn.getAttribute('data-copy-email') || btn.getAttribute('data-email');
+      if (!email || !navigator.clipboard) return;
+      navigator.clipboard.writeText(email).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => {
+          btn.textContent = prev;
+        }, 1500);
+      });
     });
-  });
-}
-
-// 6. Contact form validation
-function initContactForm() {
-  const form = document.getElementById('contact-form');
-  const status = document.getElementById('form-status');
-  if (!form || !status) return;
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = form.name.value.trim();
-    const email = form.email.value.trim();
-    const message = form.message.value.trim();
-
-    if (!name || !email || !message) {
-      status.textContent = 'Please fill in all fields.';
-      return;
-    }
-
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(email)) {
-      status.textContent = 'Please enter a valid email address.';
-      return;
-    }
-
-    status.textContent = `Thanks, ${name}. Your message is ready (static site — no backend connected).`;
-    form.reset();
   });
 }
 
@@ -258,7 +237,279 @@ function initHomeTyping() {
   setTimeout(tick, 2000);
 }
 
-// 9. Back to top link
+// 9. Fun Espresso / Cortado animation on Blog page
+function initEspressoMachine() {
+  const btn = document.getElementById('brew-btn');
+  const cup = document.getElementById('espresso-cup');
+  const status = document.getElementById('coffee-status');
+  if (!btn || !cup || !status) return;
+
+  let brewing = false;
+
+  btn.addEventListener('click', () => {
+    if (brewing) return;
+    brewing = true;
+    btn.disabled = true;
+
+    cup.classList.remove('pouring');
+    void cup.offsetWidth; // restart animation
+    cup.classList.add('pouring');
+
+    status.textContent = 'Grinding fresh espresso beans...';
+
+    setTimeout(() => {
+      status.textContent = 'Pulling double shot (zero sugar 😂)...';
+    }, 650);
+
+    setTimeout(() => {
+      status.textContent = 'Adding warm milk for the Cortado + dates with almonds — day made! ☕';
+      brewing = false;
+      btn.disabled = false;
+    }, 1500);
+  });
+}
+
+// 10. Reading progress bar on article pages
+function initReadingProgress() {
+  const bar = document.getElementById('reading-progress');
+  if (!bar) return;
+
+  function updateProgress() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+    bar.style.width = `${pct}%`;
+  }
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+}
+
+// 11. AWS Blog Engagement API Integration (API Gateway + Lambda + DynamoDB)
+const BLOG_API_BASE = 'https://plrpz4u1u2.execute-api.us-east-1.amazonaws.com';
+
+function safeStorageGet(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function safeStorageSet(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Ignore storage errors (e.g. private browsing restrictions)
+  }
+}
+
+function getOrCreateVisitorId() {
+  const storageKey = 'blog_visitor_id';
+  let visitorId = safeStorageGet(storageKey);
+  if (visitorId) return visitorId;
+
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    visitorId = crypto.randomUUID();
+  } else {
+    // Graceful fallback if crypto.randomUUID is unavailable
+    visitorId = `v-${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
+  }
+
+  safeStorageSet(storageKey, visitorId);
+  return visitorId;
+}
+
+function isValidStatsPayload(data) {
+  return (
+    data &&
+    typeof data === 'object' &&
+    typeof data.views === 'number' &&
+    typeof data.likes === 'number' &&
+    typeof data.dislikes === 'number'
+  );
+}
+
+async function fetchArticleStats(blogId) {
+  const response = await fetch(`${BLOG_API_BASE}/blogs/${encodeURIComponent(blogId)}/stats`, {
+    method: 'GET'
+  });
+  if (!response.ok) {
+    throw new Error('Failed to load article stats');
+  }
+  const data = await response.json();
+  if (!isValidStatsPayload(data)) {
+    throw new Error('Invalid stats response');
+  }
+  return data;
+}
+
+function renderArticleStats(stats) {
+  const viewDisplay = document.getElementById('article-views');
+  const likeCountEl = document.querySelector('#like-btn .count');
+  const dislikeCountEl = document.querySelector('#dislike-btn .count');
+
+  if (viewDisplay) {
+    viewDisplay.textContent = `${stats.views} ${stats.views === 1 ? 'view' : 'views'}`;
+  }
+  if (likeCountEl) {
+    likeCountEl.textContent = String(stats.likes);
+  }
+  if (dislikeCountEl) {
+    dislikeCountEl.textContent = String(stats.dislikes);
+  }
+}
+
+async function initArticleStats() {
+  // Article detail page: record one view, then refresh authoritative stats
+  const articleEl = document.querySelector('main[data-article-id]');
+  if (articleEl) {
+    const blogId = articleEl.getAttribute('data-article-id');
+    if (blogId) {
+      try {
+        const viewRes = await fetch(
+          `${BLOG_API_BASE}/blogs/${encodeURIComponent(blogId)}/views`,
+          { method: 'POST' }
+        );
+        if (!viewRes.ok) {
+          throw new Error('Failed to record view');
+        }
+        const stats = await fetchArticleStats(blogId);
+        renderArticleStats(stats);
+      } catch {
+        // Keep page functional without fake counts on network/API failure
+        try {
+          const stats = await fetchArticleStats(blogId);
+          renderArticleStats(stats);
+        } catch {
+          // Leave loading/fallback text as-is
+        }
+      }
+    }
+  }
+
+  // Blog index page: fetch view counts only (do not record a view)
+  const indexCounters = document.querySelectorAll('[data-views-for]');
+  if (indexCounters.length) {
+    const uniqueIds = Array.from(
+      new Set(
+        Array.from(indexCounters)
+          .map((el) => el.getAttribute('data-views-for'))
+          .filter(Boolean)
+      )
+    );
+
+    await Promise.all(
+      uniqueIds.map(async (blogId) => {
+        try {
+          const stats = await fetchArticleStats(blogId);
+          document.querySelectorAll(`[data-views-for="${blogId}"]`).forEach((el) => {
+            el.textContent = `${stats.views} ${stats.views === 1 ? 'view' : 'views'}`;
+          });
+        } catch {
+          // Do not show fake counts on error
+        }
+      })
+    );
+  }
+}
+
+// 12. Reader Like / Dislike feedback backed by AWS API (localStorage restores UI selection only)
+function initArticleFeedback() {
+  const container = document.querySelector('main[data-article-id]');
+  const likeBtn = document.getElementById('like-btn');
+  const dislikeBtn = document.getElementById('dislike-btn');
+  if (!container || !likeBtn || !dislikeBtn) return;
+
+  const blogId = container.getAttribute('data-article-id');
+  if (!blogId) return;
+
+  const voteStorageKey = `blog_vote_${blogId}`;
+  let currentVote = safeStorageGet(voteStorageKey) || '';
+  let isPending = false;
+
+  function updateButtonStates() {
+    likeBtn.classList.toggle('active', currentVote === 'like');
+    dislikeBtn.classList.toggle('active', currentVote === 'dislike');
+    likeBtn.setAttribute('aria-pressed', currentVote === 'like' ? 'true' : 'false');
+    dislikeBtn.setAttribute('aria-pressed', currentVote === 'dislike' ? 'true' : 'false');
+    likeBtn.disabled = isPending;
+    dislikeBtn.disabled = isPending;
+  }
+
+  async function submitVote(selectedVote) {
+    if (isPending || currentVote === selectedVote) return;
+
+    const previousVote = currentVote;
+    isPending = true;
+    currentVote = selectedVote;
+    updateButtonStates();
+
+    try {
+      const visitorId = getOrCreateVisitorId();
+      const response = await fetch(
+        `${BLOG_API_BASE}/blogs/${encodeURIComponent(blogId)}/vote`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ visitorId, vote: selectedVote })
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error('Vote request failed');
+      }
+
+      // Use returned stats if valid, otherwise fetch authoritative stats
+      let stats = null;
+      try {
+        const body = await response.json();
+        if (isValidStatsPayload(body)) stats = body;
+      } catch {
+        // Ignore if response body is empty or non-JSON
+      }
+
+      if (!stats) {
+        stats = await fetchArticleStats(blogId);
+      }
+
+      renderArticleStats(stats);
+      safeStorageSet(voteStorageKey, selectedVote);
+    } catch {
+      // Restore previous button state on failure without faking counts
+      currentVote = previousVote;
+    } finally {
+      isPending = false;
+      updateButtonStates();
+    }
+  }
+
+  likeBtn.addEventListener('click', () => submitVote('like'));
+  dislikeBtn.addEventListener('click', () => submitVote('dislike'));
+
+  updateButtonStates();
+}
+
+// 13. Share direct article URL
+function initShareArticle() {
+  const shareBtn = document.getElementById('share-btn');
+  if (!shareBtn) return;
+
+  shareBtn.addEventListener('click', () => {
+    const url = window.location.href;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(() => {
+        const prev = shareBtn.textContent;
+        shareBtn.textContent = 'Link Copied!';
+        setTimeout(() => {
+          shareBtn.textContent = prev;
+        }, 1800);
+      });
+    }
+  });
+}
+
+// 14. Back to top link
 function initBackToTop() {
   const btn = document.getElementById('back-to-top');
   if (!btn) return;

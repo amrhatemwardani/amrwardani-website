@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+<body class="blog-page">
   <header>
     <a href="index.html" class="site-title">Amr Wardani</a>
     <div class="header-right">
@@ -29,8 +29,38 @@
   </header>
 
   <main>
-    <h1>Blog</h1>
-    <div class="empty-note">Soon!!</div>
+    <h1 class="fade-up">Blog</h1>
+    <p class="muted fade-up delay-1">Personal notes, cloud thoughts, and coffee.</p>
+
+    <section class="blog-grid fade-up delay-2" aria-label="Blog posts">
+      <a href="blog-s3-presigned-urls.html" class="blog-tile">
+        <div>
+          <div class="blog-tile-meta">Technical • AWS • Dec 2026</div>
+          <h2 class="blog-tile-title">Why Pre-Signed URLs Changed How I Handle File Uploads on AWS</h2>
+          <p class="blog-tile-excerpt">
+            How direct browser-to-S3 uploads bypass API Gateway &amp; Lambda limits—plus the CORS, Content-Type, and IAM bugs I hit along the way.
+          </p>
+        </div>
+        <div class="blog-tile-footer">
+          <span>4 min read • <span data-views-for="s3-presigned-urls">— views</span></span>
+          <span>Read →</span>
+        </div>
+      </a>
+
+      <a href="blog-cortado.html" class="blog-tile">
+        <div>
+          <div class="blog-tile-meta">Personal • Dec 2026</div>
+          <h2 class="blog-tile-title">Espresso, Double-Shot Cortado &amp; Dates with Almonds</h2>
+          <p class="blog-tile-excerpt">
+            Hiii, this is Amr! My non-negotiable ritual before touching AWS: fresh espresso beans, double-shot Cortado with zero sugar, dates with almonds, and Iced Latte.
+          </p>
+        </div>
+        <div class="blog-tile-footer">
+          <span>2 min read • <span data-views-for="cortado-fuel">— views</span></span>
+          <span>Read →</span>
+        </div>
+      </a>
+    </section>
   </main>
 
   <footer>
